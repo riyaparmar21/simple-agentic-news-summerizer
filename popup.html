@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Agentic News Summarizer</title>
+    <style>
+      body { font-family: Arial, sans-serif; width:460px; padding:12px; }
+      label { display:block; margin-top:8px; font-weight:600; }
+      textarea, input, button { width:100%; box-sizing:border-box; margin-top:6px; }
+      #responseBox { height:120px; font-size:14px; padding:8px; background:#f7f7f7; }
+      #logs { height:220px; overflow:auto; white-space:pre-wrap; background:#111; color:#dcdcdc; padding:10px; border-radius:6px; }
+      .small { font-size:12px; color:#666; margin-top:6px; }
+    </style>
+  </head>
+  <body>
+    <h3>Agentic News Summarizer</h3>
+
+    <label>Gemini API Key</label>
+    <input id="geminiKey" type="password" placeholder="Paste your Gemini API key (x-goog-api-key)"/>
+    <label>NewsAPI Key (newsapi.org)</label>
+    <input id="newsApiKey" type="password" placeholder="Paste your NewsAPI key"/>
+
+    <button id="saveApiKey">Save Keys</button>
+    <div id="keyStatus" class="small">Status</div>
+
+    <label>Prompt (example: "indian news september 2024")</label>
+    <textarea id="prompt" rows="2" placeholder="Write your query here"></textarea>
+    <button id="runAgent">Run Agent</button>
+
+    <label>Response (final answer)</label>
+    <textarea id="responseBox" readonly placeholder="Final agent response will appear here"></textarea>
+
+    <label>Logs (agent trace)</label>
+    <div id="logs"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
